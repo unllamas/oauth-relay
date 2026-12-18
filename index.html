@@ -1,0 +1,20 @@
+<!doctype html>
+<html lang="es">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Conectando…</title>
+<body style="font-family:system-ui,sans-serif;background:#0b0b0c;color:#eee;padding:2rem;line-height:1.5">
+<p id="m">Volviendo al panel local…</p>
+<script>
+  // Relay de OAuth: reenvía el ?code=&state= al panel local (http://localhost:3847). No guarda nada.
+  var platform = location.pathname.indexOf("tiktok") >= 0 ? "tiktok" : "instagram";
+  var port = (location.hash.match(/port=(\d+)/) || [])[1] || "3847";
+  var target = "http://localhost:" + port + "/oauth/" + platform + "/callback" + location.search;
+  location.replace(target);
+  setTimeout(function () {
+    var a = document.createElement("a"); a.href = target; a.textContent = "tocá acá";
+    var m = document.getElementById("m"); m.textContent = "Si no volvió solo, "; m.appendChild(a);
+    m.appendChild(document.createTextNode(" o pegá la URL de esta página en el panel."));
+  }, 2000);
+</script>
